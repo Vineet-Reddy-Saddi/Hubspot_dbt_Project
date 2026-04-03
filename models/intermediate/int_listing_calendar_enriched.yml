@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_listing_calendar_enriched
+    description: Enriched listing calendar model with one row per listing per day.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - listing_id
+              - calendar_date
+
+    columns:
+      - name: listing_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_listings')
+                field: listing_id
+
+      - name: calendar_date
+        tests:
+          - not_null
+
+      - name: is_available
+        tests:
+          - not_null
+
+      - name: is_occupied
+        tests:
+          - not_null
+
+      - name: nightly_price
+        tests:
+          - not_null

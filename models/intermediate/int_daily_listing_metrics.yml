@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_daily_listing_metrics
+    description: Daily listing-level business metrics derived from the enriched listing calendar model.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - listing_id
+              - calendar_date
+
+    columns:
+      - name: listing_id
+        description: Unique identifier for the listing.
+        tests:
+          - not_null
+
+      - name: calendar_date
+        description: Date of the daily listing record.
+        tests:
+          - not_null
+
+      - name: available_nights
+        description: Indicator equal to 1 when the listing is available on that date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: occupied_nights
+        description: Indicator equal to 1 when the listing is occupied on that date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: realized_revenue
+        description: Estimated realized nightly revenue based on nightly price for occupied days.
+        tests:
+          - not_null
+
+      - name: potential_revenue
+        description: Daily revenue opportunity based on nightly price for the listing-date.
+        tests:
+          - not_null

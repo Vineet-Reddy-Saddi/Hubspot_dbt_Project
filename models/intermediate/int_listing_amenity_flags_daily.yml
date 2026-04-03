@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_listing_amenity_flags_daily
+    description: Daily listing-level amenity flags derived from historical amenity change tracking, representing whether a listing had specific amenities available on a given date.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - listing_id
+              - calendar_date
+
+    columns:
+      - name: listing_id
+        description: Unique identifier for the listing.
+        tests:
+          - not_null
+
+      - name: calendar_date
+        description: Date representing the snapshot of amenities for the listing.
+        tests:
+          - not_null
+
+      - name: has_wifi
+        description: Indicator equal to 1 if the listing had wifi available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_kitchen
+        description: Indicator equal to 1 if the listing had a kitchen available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_heating
+        description: Indicator equal to 1 if the listing had heating available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_air_conditioning
+        description: Indicator equal to 1 if the listing had air conditioning available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_washer
+        description: Indicator equal to 1 if the listing had a washer available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_dryer
+        description: Indicator equal to 1 if the listing had a dryer available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_hot_water
+        description: Indicator equal to 1 if the listing had hot water available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_lockbox
+        description: Indicator equal to 1 if the listing had lockbox available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_first_aid_kit
+        description: Indicator equal to 1 if the listing had first aid kit available on the given date, otherwise 0.
+        tests:
+          - not_null

@@ -1,0 +1,203 @@
+version: 2
+
+models:
+  - name: mart_listing_daily
+    description: >
+      Final business-ready mart at a daily listing grain (one row per listing_id and calendar_date).
+      This model combines listing attributes, daily availability and pricing data, derived revenue metrics,
+      and time-aware amenity flags to support occupancy, pricing, and amenity impact analysis.
+
+      The model is designed to answer key business questions such as:
+      - Revenue contribution by amenity (e.g., air conditioning impact)
+      - Price changes across neighborhoods over time
+      - Listing performance and occupancy trends at a daily level
+
+      Bedrooms and bathrooms are intentionally left nullable to preserve source truth, as missing values
+      do not reliably indicate zero.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - listing_id
+              - calendar_date
+
+    columns:
+
+      - name: listing_id
+        description: Unique identifier for the listing.
+        tests:
+          - not_null
+
+      - name: calendar_date
+        description: Calendar date representing the daily grain of the model.
+        tests:
+          - not_null
+
+      # ================= BOOKING & AVAILABILITY =================
+
+      - name: is_available
+        description: Boolean flag indicating whether the listing was available for booking on the given date.
+        tests:
+          - not_null
+
+      - name: is_occupied
+        description: Boolean flag indicating whether the listing was occupied on the given date.
+        tests:
+          - not_null
+
+      - name: reservation_id
+        description: Reservation identifier when the listing is booked; null when available.
+
+      - name: nightly_price
+        description: Price of the listing for the specific calendar date.
+        tests:
+          - not_null
+
+      - name: minimum_nights
+        description: Minimum number of nights required for booking on that date.
+        tests:
+          - not_null
+
+      - name: maximum_nights
+        description: Maximum number of nights allowed for booking on that date.
+        tests:
+          - not_null
+
+      # ================= LISTING ATTRIBUTES =================
+
+      - name: listing_name
+        description: Name/title of the listing.
+
+      - name: host_id
+        description: Unique identifier for the host.
+        tests:
+          - not_null
+
+      - name: host_name
+        description: Name of the host.
+
+      - name: host_since_date
+        description: Date when the host joined the platform.
+
+      - name: host_location
+        description: Host-reported location.
+
+      - name: neighborhood
+        description: Neighborhood where the listing is located.
+
+      - name: property_type
+        description: Type of property (e.g., apartment, house).
+
+      - name: room_type
+        description: Type of room offered (e.g., entire home, private room).
+        tests:
+          - not_null
+
+      - name: accommodates
+        description: Number of guests the listing can accommodate.
+        tests:
+          - not_null
+
+      - name: bathrooms_count
+        description: >
+          Parsed numeric bathroom count extracted from source text.
+          May be null when source data is missing or cannot be reliably parsed.
+
+      - name: bedrooms
+        description: >
+          Number of bedrooms for the listing.
+          May be null when the source does not provide a value or for certain listing types such as studios.
+
+      - name: beds
+        description: Number of beds available in the listing.
+
+      - name: listing_price
+        description: Base listing price extracted from the listings dataset.
+        tests:
+          - not_null
+
+      - name: number_of_reviews
+        description: Total number of reviews for the listing.
+
+      - name: first_review_date
+        description: Date of the first review.
+
+      - name: last_review_date
+        description: Date of the most recent review.
+
+      - name: review_scores_rating
+        description: Overall review rating score for the listing.
+
+      # ================= BUSINESS METRICS =================
+
+      - name: available_nights
+        description: Indicator equal to 1 when the listing was available on that date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: occupied_nights
+        description: Indicator equal to 1 when the listing was occupied on that date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: realized_revenue
+        description: >
+          Revenue realized for occupied nights based on nightly price.
+          Equals nightly_price when occupied, otherwise 0.
+        tests:
+          - not_null
+
+      - name: potential_revenue
+        description: >
+          Potential revenue for the listing on that date regardless of booking status.
+          Equals nightly_price.
+        tests:
+          - not_null
+
+      # ================= AMENITY FLAGS =================
+
+      - name: has_wifi
+        description: Indicator equal to 1 if the listing had wifi available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_kitchen
+        description: Indicator equal to 1 if the listing had a kitchen available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_heating
+        description: Indicator equal to 1 if the listing had heating available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_air_conditioning
+        description: Indicator equal to 1 if the listing had air conditioning available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_washer
+        description: Indicator equal to 1 if the listing had a washer available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_dryer
+        description: Indicator equal to 1 if the listing had a dryer available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_hot_water
+        description: Indicator equal to 1 if the listing had hot water available on the given date, otherwise 0.
+        tests:
+          - not_null
+          
+      - name: has_lockbox
+        description: Indicator equal to 1 if the listing had lockbox available on the given date, otherwise 0.
+        tests:
+          - not_null
+
+      - name: has_first_aid_kit
+        description: Indicator equal to 1 if the listing had first aid kit available on the given date, otherwise 0.
+        tests:
+          - not_null

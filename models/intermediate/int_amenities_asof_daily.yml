@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_amenities_asof_daily
+    description: Long-form daily amenity model assigning the latest known amenity snapshot to each listing-date.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - listing_id
+              - calendar_date
+              - amenity
+
+    columns:
+      - name: listing_id
+        description: Unique identifier for the listing.
+        tests:
+          - not_null
+
+      - name: calendar_date
+        description: Calendar date for the listing-day record.
+        tests:
+          - not_null
+
+      - name: amenity_snapshot_date
+        description: The latest amenity snapshot date effective for the listing on the calendar date.
+
+      - name: amenity
+        description: Amenity active for the listing on the calendar date.
+        tests:
+          - not_null

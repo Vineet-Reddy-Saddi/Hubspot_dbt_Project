@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_calendar
+    description: Staging model for raw calendar data with one row per listing_id and calendar_date, including standardized availability, occupancy, pricing, and booking rule fields.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - listing_id
+              - calendar_date
+
+    columns:
+      - name: listing_id
+        description: Unique identifier for the listing.
+        tests:
+          - not_null
+
+      - name: calendar_date
+        description: Calendar date for the listing-level availability record.
+        tests:
+          - not_null
+
+      - name: is_available
+        description: Boolean flag indicating whether the listing is available for booking on that date.
+        tests:
+          - not_null
+
+      - name: is_occupied
+        description: Derived boolean flag indicating whether the listing is treated as occupied on that date based on availability and reservation logic.
+        tests:
+          - not_null
+
+      - name: reservation_id
+        description: Reservation identifier from the source when the listing is booked; null when no reservation is present.
+
+      - name: nightly_price
+        description: Nightly price for the listing on that calendar date.
+        tests:
+          - not_null
+
+      - name: minimum_nights
+        description: Minimum number of nights allowed for booking on that date.
+        tests:
+          - not_null
+
+      - name: maximum_nights
+        description: Maximum number of nights allowed for booking on that date.
+        tests:
+          - not_null

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_amenities_snapshots
+    description: Cleaned amenity snapshot history for listings, with one row per listing and change timestamp.
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - listing_id
+              - changed_date
+
+    columns:
+      - name: listing_id
+        description: Unique identifier for the listing.
+        tests:
+          - not_null
+
+      - name: changed_date
+        description: Date portion of the amenity snapshot change timestamp.
+
+      - name: amenities_snapshot_raw
+        description: Raw amenities snapshot text from the source table.
+        tests:
+          - not_null
+
+      - name: amenities_snapshot_json
+        description: Parsed JSON version of the amenities snapshot for downstream flattening and comparison.

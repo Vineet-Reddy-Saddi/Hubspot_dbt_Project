@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: stg_listings
+    description: Cleaned staging model for rental listings with one row per listing.
+
+    columns:
+      - name: listing_id
+        description: Unique identifier for the listing.
+        tests:
+          - not_null
+          - unique
+
+      - name: listing_name
+        description: Listing title after light whitespace cleanup.
+
+      - name: host_id
+        description: Identifier for the host associated with the listing.
+        tests:
+          - not_null
+
+      - name: host_name
+        description: Host name after light whitespace cleanup.
+
+      - name: host_since_date
+        description: Date the host joined the platform.
+
+      - name: host_location
+        description: Host-reported location after light whitespace cleanup.
+
+      - name: host_verifications_raw
+        description: Raw host verification methods preserved from the source.
+
+      - name: neighborhood
+        description: Neighborhood name after light whitespace cleanup.
+
+      - name: property_type
+        description: Property type after light standardization.
+
+      - name: room_type
+        description: Room type after light standardization.
+        tests:
+          - not_null
+
+      - name: accommodates
+        description: Number of guests the listing can accommodate.
+        tests:
+          - not_null
+
+      - name: bathrooms_text
+        description: Raw bathroom description preserved from the source.
+
+      - name: bathrooms_count
+        description: Numeric bathroom count extracted from bathrooms_text; may be null when the value is missing or cannot be parsed.
+
+      - name: bedrooms
+        description: Number of bedrooms for the listing; may be null when not provided by the source.
+
+      - name: beds
+        description: Number of beds for the listing; may be null when not provided by the source.
+
+      - name: amenities_snapshot_raw
+        description: Raw amenities snapshot preserved from the listings source.
+
+      - name: price_raw
+        description: Raw listing price text preserved from the source, including currency formatting.
+
+      - name: listing_price
+        description: Numeric listing price cleaned from the raw price field.
+        tests:
+          - not_null
+
+      - name: number_of_reviews
+        description: Total number of reviews for the listing.
+
+      - name: first_review_date
+        description: Date of the first review; may be null when the listing has no reviews.
+
+      - name: last_review_date
+        description: Date of the most recent review; may be null when the listing has no reviews.
+
+      - name: review_scores_rating
+        description: Overall review rating from the source; may be null when the listing has not yet been rated.
