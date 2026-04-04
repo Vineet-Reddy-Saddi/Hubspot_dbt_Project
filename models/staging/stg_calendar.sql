@@ -15,7 +15,6 @@ select distinct
 
     -- derive occupancy for downstream metrics
     -- this assumes unavailable dates are occupied/booked
-    -- if the source later includes blocked dates, this logic may need to change
     case
         when available = 'f' then true
         when available = 't' then false

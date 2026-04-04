@@ -28,7 +28,7 @@ models:
           - not_null
 
       - name: is_occupied
-        description: Derived boolean flag indicating whether the listing is treated as occupied on that date based on availability and reservation logic.
+        description: Inverse of is_available. Assumes all unavailable dates are booked. 
         tests:
           - not_null
 

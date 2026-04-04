@@ -42,15 +42,15 @@ select
     m.potential_revenue,
 
     -- amenity flags
-    coalesce(a.has_wifi, 0) as has_wifi,
-    coalesce(a.has_kitchen, 0) as has_kitchen,
-    coalesce(a.has_heating, 0) as has_heating,
-    coalesce(a.has_air_conditioning, 0) as has_air_conditioning,
-    coalesce(a.has_washer, 0) as has_washer,
-    coalesce(a.has_dryer, 0) as has_dryer,
-    coalesce(a.has_hot_water, 0) as has_hot_water,
-    coalesce(a.has_lockbox, 0) as has_lockbox,
-    coalesce(a.has_first_aid_kit, 0) as has_first_aid_kit
+    coalesce(a.has_wifi, false)             as has_wifi,
+    coalesce(a.has_kitchen, false)          as has_kitchen,
+    coalesce(a.has_heating, false)          as has_heating,
+    coalesce(a.has_air_conditioning, false) as has_air_conditioning,
+    coalesce(a.has_washer, false)           as has_washer,
+    coalesce(a.has_dryer, false)            as has_dryer,
+    coalesce(a.has_hot_water, false)        as has_hot_water,
+    coalesce(a.has_lockbox, false)          as has_lockbox,
+    coalesce(a.has_first_aid_kit, false)    as has_first_aid_kit
 
 from {{ ref('int_daily_listing_metrics') }} m
 left join {{ ref('int_listing_amenity_flags_daily') }} a
